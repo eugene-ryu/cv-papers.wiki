@@ -60,7 +60,29 @@ https://darkpgmr.tistory.com/32
 ### ORB 특징점 매칭
    - ORB로 추출된 기술자는 Hamming distance로 빠르게 비교 가능<br>
    - 특징점 매칭 시, NNDR(Nearest Neighbor Distance Ratio) 등 기준을 적용해 좋은 매칭만 선별 가능<br><br>
+<br><br><br><br><br>
 
+# 3DGS: 3D Gaussian Splatting
+3차원 공간에 존재하는 수많은 점들을 Gaussian Distribution으로 표현해서, 3D 장면을 효과적으로 재구성하고 렌더링하는 3D 재구성 기법. 3D 공간 내의 각 점을 타원체 형태의 3D 가우시안(평균, 공분산 등 파라미터 포함)으로 모델링. 각 가우시안은 위치, 크기, 회전, 색상, 투명도(불투명도) 등의 정보를 보유. 이 가우시안들은 카메라 시점에서 2D 이미지 평면으로 투영, 여러 가우시안이 겹치면서 최종 이미지를 만듬. 렌더링 과정은 Rasterization(래스터화) 기반으로, 기존 NeRF(Neural Radiance Fields)보다 훨씬 빠른 실시간 렌더링 가능<br>
+### 주요 특징 및 장점
+   1) 실시간(100fps 이상) 고품질 3D 랜더링 가능<br>
+   2) 명시적 파라미터(위치, 크기 등)로 장면을 직관적으로 수정하거나 조작 가능<br>
+   3) 병렬처리와 효율적 연산 가능, 대규모 장면도 빠르게 처리<br>
+   4) 기존 NeRF 대비 학습 및 랜더링 속도가 매우 빠름<br>
+   5) 다양한 조명, 복잡한 geomery, 동적 장면 등 다양한 환경에서 활용 가능<br><bR>
+
+<br><br><br><br><br>
+# RGB-D fusion
+컬러 이미지(RGB)와 깊이 정보(Depth, D)를 결합해 더 풍부하고 정확한 3D 인식이나 장면 해석을 가능하게 하는 기술<br>
+### 핵심 개념
+   - RGB 이미지는 사물의 색상, 질감 등 시각적 정보 제공<br>
+   - Depth 이미지는 각 픽셀의 카메라로부터의 거리를 나타냄, 장면의 3차원 구조 정보 제공<br>
+   - 이 두 정보를 효과적으로 fusion(결합)하여, 단점을 보완, 장점을 극대화<br><bR>
+
+### 퓨전 방식
+    1) 두 데이터(RGB, Depth)를 각각 별도의 네트워크(encoder 등)에서 처리한 뒤, 중간 또는 마지막 단계에서 feature를 합침<br>
+    2) 채널별 어텐션, element-wise 덧셈, concatenation, cross attention 등 다양한 기법 사용<br>
+    3) RGB와 Depth 특징을 중간중간 서로 전달하거나 최종적으로 합쳐서 3D 인식 성능을 높임<br><br>
 
 <br><br><br><br><br>
 # SfM: Structure-from-Motion
