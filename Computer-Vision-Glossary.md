@@ -16,6 +16,18 @@ Edge(선)와 Block(면)은 3D 세상에서 회전과 이동이 발생할 경우 
 # EPnP??
 # UPnP??
 # FOV: Field of View<br>
+# World Coordinate System
+월드 좌표계, 문제에 따라서 우리가 임의로 잡아서 쓰는 좌표계, 단위(unit)도 meter든 centimeter든 무관함, 다만 protocol(약속)이기 때문에 그 문제 내에서만큼은 변하지 않음. P=(X,Y,Z)<br><br>
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F2364604951EF9E4819)
+<br><br><br><br><br>
+# Camera Coordinate System
+카메라를 기준으로 한 좌표계, 카메라의 초점(렌즈의 중심)을 원점, 카메라의 정면 광학축 방향을 Z축, 카메라 아래쪽 방향은 Y, 오른쪽 방향은 X축으로 잡는다. 기호는 월드좌표계와 구분하기 위해 아래첨자 c를 사용, P_c = (X_c, Y_c, Z_c)<br><br> 
+<br><br><br><br><br>
+# Pixel Image Coordinate System
+영상좌표계(Image Coordinate System)라고도 함. 우리가 실제 눈으로 보는 영상에 대한 좌표계. 이는 우리가 실제 눈으로 보는 영상에 대한 좌표계로 위의 그림에서처럼 이미지의 left-top 모서리를 원점, 오른쪽 방향을 X축 증가방향, 아래쪽 방향을 y축 증가방향으로 함. 글고 픽셀 좌표계의 x축, y축에 의해 결정되는 평면을 image plane으로 부름. P_img=(x, y)<br><br>
+<br><br><br><br><br>
+# Normalized Image Coordinate System
+정규 좌표계, ㅌ
 <br><br><br><br><br>
 # ORB: Oriented FAST and Rotated BRIEF
 이미지에서 keypoint를 빠르고 효율적으로 검출, 이 keypoint를 설명하는 descriptor를 생성하는 알고리즘, SIFT, SURF와 같은 기존의 keypoint algorithm 대비 계산량이 적음. 실시간 응용(e.g. SLAM, 객체 인식)에 적합하도록 설계됨<br><bR>
