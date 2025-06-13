@@ -5,6 +5,9 @@ Edge(선)와 Block(면)은 3D 세상에서 회전과 이동이 발생할 경우 
 # Pinhole Camera Model
 ![](https://docs.nvidia.com/vpi/pinhole_camera.svg)
 <br><br><br><br><br>
+# Camera Calibration Resources
+https://darkpgmr.tistory.com/32
+<br><br><br><br><br>
 # PnP: Perspective-n-Point
 3차원 공간상의 점(3D points)들과 이 점들이 2차원 이미지에 투영된 위치(2D points)가 주어졌을 때, 카메라의 위치와 방향(즉, 카메라의 포즈)를 추정하는 문제 또는 알고리즘을 말함<br>
    1) input: 월드 좌표계에서의 3D 점들 (N개), 해당 점들이 이미지에서 관측된 2D 위치들<br>
