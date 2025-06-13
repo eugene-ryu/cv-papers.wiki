@@ -15,7 +15,7 @@ Edge(선)와 Block(면)은 3D 세상에서 회전과 이동이 발생할 경우 
 <br><br><br><br><br>
 # EPnP??
 # UPnP??
-
+# FOV: Field of View<br>
 <br><br><br><br><br>
 # ORB: Oriented FAST and Rotated BRIEF
 이미지에서 keypoint를 빠르고 효율적으로 검출, 이 keypoint를 설명하는 descriptor를 생성하는 알고리즘, SIFT, SURF와 같은 기존의 keypoint algorithm 대비 계산량이 적음. 실시간 응용(e.g. SLAM, 객체 인식)에 적합하도록 설계됨<br><bR>
