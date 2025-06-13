@@ -4,6 +4,19 @@ SLAM은 크게 Frontend, Backend로 나눔. Frontend는 다른 말로 Visual Odo
 Edge(선)와 Block(면)은 3D 세상에서 회전과 이동이 발생할 경우 2D 세상에 완전히 반영되지 않는다 - 차원이 축소되기 때문에. 하지만 corner(점)은 상대적으로 왜곡이 적음. 그래서 이미지의 feature로 corner를 선정했지 않았을까 생각이 듬<br><br>
 
 <br><br><br><br><br>
+# PnP: Perspective-n-Point
+3차원 공간상의 점(3D points)들과 이 점들이 2차원 이미지에 투영된 위치(2D points)가 주어졌을 때, 카메라의 위치와 방향(즉, 카메라의 포즈)를 추정하는 문제 또는 알고리즘을 말함<br>
+   1) input: 월드 좌표계에서의 3D 점들 (N개), 해당 점들이 이미지에서 관측된 2D 위치들<br>
+   2) output: 카메라의 위치(translation)와 방향(rotation), 즉 pose를 계산<br>
+
+<br><br><br><br><br>
+# DLT: Direct Linear Transform
+최소 6쌍의 점이 필요, 선형적으로 pose를 계산하는 방법<br>
+<br><br><br><br><br>
+# EPnP??
+# UPnP??
+
+<br><br><br><br><br>
 # ORB: Oriented FAST and Rotated BRIEF
 이미지에서 keypoint를 빠르고 효율적으로 검출, 이 keypoint를 설명하는 descriptor를 생성하는 알고리즘, SIFT, SURF와 같은 기존의 keypoint algorithm 대비 계산량이 적음. 실시간 응용(e.g. SLAM, 객체 인식)에 적합하도록 설계됨<br><bR>
 ### 구성요소
