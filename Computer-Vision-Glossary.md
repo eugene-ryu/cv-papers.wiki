@@ -2,7 +2,8 @@ SLAM은 크게 Frontend, Backend로 나눔. Frontend는 다른 말로 Visual Odo
 위키피디아에서 VO 설명을 보면 'In robotics and computer vision, visual odometry is the process of determining the position and orientation of a robot by analyzing the associated camera images'라고 함. 이러한 VO 알고리즘들은 예측 방법에 따라 Feature method, Direct method의 두 가지로 나뉨<br>
 특징점들은 일반적인 SLAM에서는 Landmark라고 부르며, 이미지만을 사용하는 Visual SLAM(VSLAM)에서는 feature라고 칭하기도 함<br><br>
 Edge(선)와 Block(면)은 3D 세상에서 회전과 이동이 발생할 경우 2D 세상에 완전히 반영되지 않는다 - 차원이 축소되기 때문에. 하지만 corner(점)은 상대적으로 왜곡이 적음. 그래서 이미지의 feature로 corner를 선정했지 않았을까 생각이 듬<br><br>
-
+# Pinhole Camera Model
+![](https://docs.nvidia.com/vpi/pinhole_camera.svg)
 <br><br><br><br><br>
 # PnP: Perspective-n-Point
 3차원 공간상의 점(3D points)들과 이 점들이 2차원 이미지에 투영된 위치(2D points)가 주어졌을 때, 카메라의 위치와 방향(즉, 카메라의 포즈)를 추정하는 문제 또는 알고리즘을 말함<br>
