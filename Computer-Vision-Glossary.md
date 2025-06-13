@@ -1,3 +1,39 @@
+SLAM은 크게 Frontend, Backend로 나눔. Frontend는 다른 말로 Visual Odometry(VO)라고도 함<br>
+위키피디아에서 VO 설명을 보면 'In robotics and computer vision, visual odometry is the process of determining the position and orientation of a robot by analyzing the associated camera images'라고 함. 이러한 VO 알고리즘들은 예측 방법에 따라 Feature method, Direct method의 두 가지로 나뉨<br>
+특징점들은 일반적인 SLAM에서는 Landmark라고 부르며, 이미지만을 사용하는 Visual SLAM(VSLAM)에서는 feature라고 칭하기도 함<br><br>
+Edge(선)와 Block(면)은 3D 세상에서 회전과 이동이 발생할 경우 2D 세상에 완전히 반영되지 않는다 - 차원이 축소되기 때문에. 하지만 corner(점)은 상대적으로 왜곡이 적음. 그래서 이미지의 feature로 corner를 선정했지 않았을까 생각이 듬<br><br>
+
+<br><br><br><br><br>
+# ORB: Oriented FAST and Rotated BRIEF
+이미지에서 keypoint를 빠르고 효율적으로 검출, 이 keypoint를 설명하는 descriptor를 생성하는 알고리즘, SIFT, SURF와 같은 기존의 keypoint algorithm 대비 계산량이 적음. 실시간 응용(e.g. SLAM, 객체 인식)에 적합하도록 설계됨<br><bR>
+### 구성요소
+   1) FAST(Features from Accelerated Segment Test): 특징점(코너) 검출기<br>
+   2) BRIEF (Binary Robust Independent Elementary Features): 특징점 기술자<br>
+이 두 알고리즘 각각의 약점을 보완해서 발전시킨게 ORB<br><br>
+
+### 주요 과정
+   1) Keypoint Detection<br>
+     1-1) FAST를 사용, 이미지에서 코너 특징점 빠르게 검출. 그러나 방향(orientation) 정보를 미제공, 가장자리에도 민감하게 반응하는 단점. 이를 보완하려 Harris corner response(해리스 코너 응답)를 적용, 상위 N개의 강한 특징점만 선택<br>
+     1-2) 이미지 피라미드를 이용, 여러 크기(scale)에서 특징점을 추출, 크기 변화(scale invariant)에 강인하게 만듬<br>
+     1-3) 각 특징점 주변의 픽셀 강도 분포로부터 moment(모멘트)를 계산, 특징점의 orientation을 할당. 이를 통해 scale invariant 확보<br><br>
+   2) Descriptor Generation<br>
+     2-1) BRIEF 알고리즘으로 주변의 pixel pair(픽셀 쌍) 비교, binary vector(binary descriptor, e.g. 128bit, ORB에서는 256bit)를 만듬<br>
+     2-2) BRIEF의 단점을 개선한 방식 <br>
+        - rotation invariant(회전 불변성): 특징점 방향에 따라 pixel pair의 위치를 회전시켜 비교 (즉, 방향 정보를 반영한 rBRIEF - Rotated BRIEF 사용, rBRIEF는 회전에 대한 30개의 값을 저장하는 Look Up Table(LUT) 사용)<br>
+        - 분산과 상관성 개선: pixel pair를 선택할 때, 분산이 크고 상관성이 적은 쌍을 선택해 더 분별력 있는 기술자를 만듬<br><br>
+
+### ORB의 주요 특징 및 장점
+   - 속도: SIFT, SURF 대비 매우 빠름. 실시간 처리에 적합<br>
+   - 회전 및 크기 불변성: 방향 및 스케일 정보를 반영하여, 다양한 변환에도 강건<br>
+   - 이진 기술자: 연산이 간단, 메모리 사용량 적음<br>
+   - 실용성: OpenCV 등 다양한 라이브러리에서 기본 제공<br><br>
+
+### ORB 특징점 매칭
+   - ORB로 추출된 기술자는 Hamming distance로 빠르게 비교 가능<br>
+   - 특징점 매칭 시, NNDR(Nearest Neighbor Distance Ratio) 등 기준을 적용해 좋은 매칭만 선별 가능<br><br>
+
+
+<br><br><br><br><br>
 # SfM: Structure-from-Motion
 여러장의 2차원 이미지를 이용해 3차원 구조(structure)와 카메라의 움직임(motion)을 동시에 추정하는 비전 기술, 즉 서로 다른 시점에서 촬영된 이미지들로부터 3D 공간상의 물체 구조와 각 이미지가 찍힌 카메라의 위치 및 방향을 복원하는 방법<br><br>
 ### 주요 과정
