@@ -31,7 +31,7 @@ https://darkpgmr.tistory.com/32
 영상좌표계(Image Coordinate System)라고도 함. 우리가 실제 눈으로 보는 영상에 대한 좌표계. 이는 우리가 실제 눈으로 보는 영상에 대한 좌표계로 위의 그림에서처럼 이미지의 left-top 모서리를 원점, 오른쪽 방향을 X축 증가방향, 아래쪽 방향을 y축 증가방향으로 함. 글고 픽셀 좌표계의 x축, y축에 의해 결정되는 평면을 image plane으로 부름. P_img=(x, y)<br><br>
 <br><br><br><br><br>
 # Normalized Image Coordinate System
-정규 좌표계, ㅌ
+정규 좌표계, 가상의 좌표계인데 카메라의 intrinsic parameter의 영향을 제거한 이미지 좌표계. 
 <br><br><br><br><br>
 # ORB: Oriented FAST and Rotated BRIEF
 이미지에서 keypoint를 빠르고 효율적으로 검출, 이 keypoint를 설명하는 descriptor를 생성하는 알고리즘, SIFT, SURF와 같은 기존의 keypoint algorithm 대비 계산량이 적음. 실시간 응용(e.g. SLAM, 객체 인식)에 적합하도록 설계됨<br><bR>
